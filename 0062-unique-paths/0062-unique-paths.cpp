@@ -16,23 +16,33 @@ public:
     int uniquePaths(int m, int n) {
        
         vector<vector<int>> dp(m+1,vector<int>(n+1,0));
+        vector<int> temp(n,0),ans(n,0);
+
         
-
-        for(int i=1;i<=n; i++){
-            dp[1][i]=1;
+       
+        int l=0,u=0;
+        for(int i=0; i<m;i++){
             
-        } 
-        for(int i=1;i<=m; i++){
-            dp[i][1]=1;
-            
-        } 
+            for(int j=0; j<n; j++){
+                u=temp[j];
+               if(i==0 && j==0) ans[j]=1;
+               else{
+                
+                if(j==0){
+                    l=0;
+                }else{
+                    ans[j]=l+u;
+                  
 
-        for(int i=2; i<m+1;i++){
-            for(int j=2; j<n+1; j++){
-                dp[i][j]=dp[i][j-1] + dp[i-1][j];
+                }
+               }
+               l=ans[j];
+                
             }
+            temp = ans;
         }
-        return dp[m][n];
+
+        return ans[n-1];
 
 
     }
