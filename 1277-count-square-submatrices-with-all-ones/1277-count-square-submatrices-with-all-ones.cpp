@@ -23,9 +23,11 @@ public:
                      left = curr[j-1];
                 }
                 
-                curr[j]=1+min({up,up_left,left});
-                if(matrix[i][j]==0){
-                    curr[j]=0;
+                if(matrix[i][j] == 1) {
+                     curr[j] = 1 + min({up, up_left, left});
+                }
+                else {
+                     curr[j] = 0;
                 }
                 ans+=curr[j];
                     
