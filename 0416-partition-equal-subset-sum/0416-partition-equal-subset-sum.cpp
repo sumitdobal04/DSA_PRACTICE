@@ -8,20 +8,24 @@ public:
         if(sum%2!=0) return false;
         sum = sum/2;
 
-    vector<int> prev(sum+1,0),ans(sum+1,0);
+    vector<int> prev(sum+1,0);
     prev[0]=1;
     
     for(int i=1; i<nums.size();i++){
 
-        for(int j=0; j<sum+1;j++){
+        for(int j=sum; j>=0;j--){
            int not_take = prev[j];
+           if(not_take==1){
+            prev[j] =1;
+           }else{
            int take = 0;
            if(nums[i]<=j){
             take = prev[j-nums[i]];
            }
-           ans[j]=not_take||take;
+           prev[j]=not_take||take;
+           }
         }
-        swap(prev,ans);
+        
     }
     if(prev[sum]==1){
     return true;
