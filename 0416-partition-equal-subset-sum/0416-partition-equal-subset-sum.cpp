@@ -13,18 +13,19 @@ public:
     
     for(int i=1; i<nums.size();i++){
 
-        for(int j=sum; j>=0;j--){
+        for(int j=sum; j>=nums[i];j--){
            
            if(!prev[j]){
             
            
            
-           if(nums[i]<=j){
+           
             prev[j]= prev[j-nums[i]];
-           }
+           
            
            }
         }
+        if(prev[sum]) break;
         
     }
     return prev[sum];
