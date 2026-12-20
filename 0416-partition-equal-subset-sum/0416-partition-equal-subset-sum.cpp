@@ -14,15 +14,15 @@ public:
     for(int i=1; i<nums.size();i++){
 
         for(int j=sum; j>=0;j--){
-           int not_take = prev[j];
-           if(not_take==1){
-            prev[j] =1;
-           }else{
-           int take = 0;
+           
+           if(prev[j]!=1){
+            
+           
+           
            if(nums[i]<=j){
-            take = prev[j-nums[i]];
+            prev[j]= prev[j-nums[i]];
            }
-           prev[j]=not_take||take;
+           
            }
         }
         
